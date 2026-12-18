@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beamable marketing command center</title>
+<meta name="claude:search" content="An interactive preparation dashboard for a game developer platform marketing role. Tabs cover the product, positioning, competitors, pipeline and budget calculators, events and a 90-day plan.">
+<style>
+:root{--ink:#17202E;--mute:#586377;--line:#DCE1EA;--bg:#F4F5F9;--card:#fff;--brand:#3B2A8C;--brand2:#5B46C9;--deep:#1C1450;--soft:#EEEBFB;--hi:#FFC857;--good:#0F7A55;--warn:#8F5E00;--bad:#B4233F;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+h1,h2,h3{margin:0;line-height:1.25}button,select,input{font:inherit}button{cursor:pointer}a{color:var(--brand2)}
+header{background:linear-gradient(120deg,var(--deep),var(--brand));color:#fff;padding:18px 24px 0}
+header h1{font-size:21px}header small{color:#CFC8F5;display:block}
+.disc{margin-top:12px;border:1px solid rgba(255,200,87,.55);background:rgba(255,200,87,.14);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#FFE7B3}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:12px}
+nav button{border:0;background:none;color:#CFC8F5;padding:10px 14px;font-weight:600;font-size:13.5px;border-radius:10px 10px 0 0;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--brand)}
+main{max-width:1180px;margin:0 auto;padding:20px 20px 50px}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:16px;margin-bottom:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;min-width:0}.grid>.card{margin:0}
+.card h3{font-size:16px;margin-bottom:6px}.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.lead{background:#FFF8E6;border:1px solid #F0DC9E;border-radius:14px;padding:16px 20px;margin-bottom:16px}.lead h2{font-size:19px;color:var(--deep)}.lead p{margin:6px 0 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;vertical-align:1px;white-space:nowrap;border:1px solid}
+.t-pub{color:var(--good);border-color:#B5DFCF;background:#E6F6F0}.t-job{color:var(--brand);border-color:#CDC5F3;background:var(--soft)}
+.t-as{color:var(--warn);border-color:#EFD79C;background:#FFF4DA}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.pick button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.detail{background:var(--soft);border-radius:12px;padding:14px 16px}
+.detail ul,.card ul,.card ol{margin:6px 0;padding-left:20px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.sl{display:grid;grid-template-columns:1fr auto;margin-bottom:10px;font-size:13.5px}.sl input{grid-column:1/-1;width:100%;accent-color:var(--brand)}.sl output{font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.stat b{display:block;font-size:22px;color:var(--deep)}.stat span{font-size:12px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bar i{display:block;height:14px;background:var(--brand2);border-radius:0 4px 4px 0;min-width:2px}.bar em{font-style:normal;text-align:right;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}
+.check{display:flex;gap:9px;margin:8px 0;font-size:14px;align-items:flex-start}.check input{margin-top:4px;accent-color:var(--brand)}.check.done span{text-decoration:line-through;color:var(--mute)}
+.fit{font-weight:700;font-size:12px}.fit.s{color:var(--good)}.fit.p{color:var(--warn)}.fit.g{color:var(--bad)}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+select,input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;width:100%}
+.bk-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.bk-bar button,.bk-bar a.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none}
+.bk-bar button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.bk-bar button:disabled{opacity:.4;cursor:default}
+.bk-bar .lbl{font-weight:700;font-size:13px;color:var(--mute);min-width:110px;text-align:center}
+.bk-bar .sp{flex:1}
+.bk-wrap{display:flex;justify-content:center;padding:18px 0;background:radial-gradient(ellipse at center,#EDEAF9,#DEE2EE);border-radius:12px;overflow:hidden}
+.bk{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer}
+.bk-st{position:absolute;inset:0;perspective:2800px;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.lf{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+.lf.fl{transform:rotateY(-180deg)}
+.fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#FBF8F0;box-shadow:0 3px 14px rgba(20,16,60,.28)}
+.fc img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.fc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 7%)}
+.fc.rv{transform:rotateY(180deg)}.fc.rv::after{background:linear-gradient(270deg,rgba(0,0,0,.2),transparent 7%)}
+.fc.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;background:linear-gradient(160deg,var(--deep),var(--brand));color:#fff}
+.fc.end h4{margin:0 0 8px;font-size:clamp(16px,2.4vw,24px)}.fc.end p{margin:0 0 14px;font-size:clamp(12px,1.5vw,15px);color:#DAD5F7}
+.fc.end button{border:0;background:var(--hi);color:var(--deep);font-weight:700;border-radius:999px;padding:8px 16px}
+.bk.nomo .bk-st,.bk.nomo .lf{transition:none}
+.lb{position:fixed;inset:0;background:rgba(15,12,40,.92);z-index:1000;overflow:auto;padding:20px;display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap;cursor:zoom-out}
+.lb img{width:min(760px,100%);height:auto;border-radius:6px;background:#fff}
+.lb span{position:fixed;top:12px;right:18px;color:#fff;font-weight:700;font-size:13px}
+.cast{display:flex;gap:10px;flex-wrap:wrap}.cast div{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.vid{position:relative;display:block;width:100%;max-width:760px;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#17202E}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.vid .pl{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--hi);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.vid .pl::after{content:"";border-left:20px solid var(--deep);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vid:hover .pl,.vid:focus-visible .pl{transform:scale(1.08)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+label.f{display:block;font-size:12.5px;font-weight:700;margin:8px 0 3px}
+</style>
+</head>
+<body>
+<header>
+<h1>Beamable marketing command center</h1>
+<small>Head of Marketing, Beamable (FIRY). Prepared by Vincent Kovar as an example of pre-interview preparation.</small>
+<div class="disc"><b>Unofficial prep tool.</b> Not affiliated with Beamable or FIRY. Public facts were checked on 13 Dec 2026. Calculator inputs are planning assumptions, not company data.</div>
+<nav id="nav" role="tablist"></nav>
+</header>
+<main>
+<section id="start">
+<div class="lead"><h2>Your job in one sentence</h2><p>Turn a proven game backend into a clearly positioned AI LiveOps platform, and turn that position into qualified pipeline for sales. <span class="tag t-job">job post</span></p></div>
+<div class="card"><h3>Days until the dates that matter</h3><div class="stats" id="count"></div></div>
+<div class="card"><h3>The five things you would own <span class="tag t-job">job post</span></h3><p class="sub">Pick one to see what it means and your first move.</p><div class="pick" id="ownPick"></div><div class="detail" id="own"></div></div>
+<div class="grid g2">
+<div class="card"><h3>How Beamable got here <span class="tag t-pub">public</span></h3><table id="hist"></table></div>
+<div class="card"><h3>Who is who</h3><table id="people"></table></div>
+</div>
+<div class="card"><h3>The money context <span class="tag t-pub">FIRY Q3 2026</span></h3>
+<div class="stats"><div class="stat"><b>$31.3M</b><span>Q3 revenue, up 14% year over year</span></div><div class="stat"><b>$12.5M</b><span>Q3 net loss, smaller than a year earlier</span></div><div class="stat"><b>$71M</b><span>Cash at 30 Sep</span></div><div class="stat"><b>+141%</b><span>Growth at RZR, the ad business</span></div></div>
+<p class="note">Beamable is reported inside the Skillz segment, so its own revenue is not public. On the Q2 call the CEO said Skillz is its first customer and gave no timeline for Beamable becoming a meaningful share of revenue.</p></div>
+</section>
+
+<section id="product">
+<div class="lead"><h2>The product in plain English</h2><p>An online game needs a lot of machinery behind the screen: logins, saved progress, shops, events, leaderboards. Beamable rents that machinery to studios so they can spend their time on the game.</p></div>
+<div class="card"><h3>What is in the box <span class="tag t-pub">public</span></h3><p class="sub">Pick a part.</p><div class="pick" id="featPick"></div><div class="detail" id="feat"></div></div>
+<div class="grid g2">
+<div class="card"><h3>Words you will hear</h3><div id="gloss"></div></div>
+<div class="card"><h3>What a studio would pay <span class="tag t-pub">list prices</span></h3><p class="sub">Move the sliders. This finds the cheapest published tier that fits.</p><div id="priceSl"></div><div class="detail" id="priceOut"></div><div class="scroll"><table id="tiers"></table></div><p class="note">Excludes bandwidth overage and negotiated discounts. A 90-day trial comes first. There is no permanent free tier.</p></div>
+</div>
+<div class="card"><h3>Proof you can point to</h3><ul>
+<li><b>Mythical Games, Pudgy Party:</b> global launch on Beamable Private Cloud. <span class="tag t-pub">company blog</span></li>
+<li><b>Halfbrick:</b> announced a move to Beamable in 2022, starting with Monster Dash. Confirm they are still live. <span class="tag t-pub">company blog</span></li>
+<li><b>200+ lifetime studios</b> cited in FIRY's June 2026 investor slides. "Lifetime" is not the same as active. <span class="tag t-pub">investor slide</span></li></ul>
+<p class="note">The home page showed customer logos but no written case studies on it. Building three dated case studies with numbers is an early win.</p></div>
+</section>
+
+<section id="position">
+<div class="lead"><h2>What I would do first</h2><p>Make the public story match the product being sold. The job post and FIRY describe AI analytics and agentic LiveOps. The website still leads with "Game Development Easy Mode" and does not mention Wingman on the home or pricing page.</p></div>
+<div class="card"><h3>Gaps you can see from outside <span class="tag t-pub">checked 13 Dec</span></h3><p class="sub">Recheck these the day before you quote them. Pages change.</p><div class="scroll"><table id="gaps"></table></div></div>
+<div class="card"><h3>Who you are selling to</h3><p class="sub">Starting hypotheses to test with customer calls. <span class="tag t-as">assumption</span></p><div class="pick" id="perPick"></div><div class="detail" id="per"></div></div>
+<div class="card"><h3>Positioning builder</h3><p class="sub">Mix the parts, read it aloud, keep the version a developer would not roll their eyes at.</p><div class="grid g3" style="margin:0"><div><label class="f" for="pWho">For</label><select id="pWho"></select></div><div><label class="f" for="pPain">Who struggle with</label><select id="pPain"></select></div><div><label class="f" for="pCat">Beamable is the</label><select id="pCat"></select></div></div><div class="grid g2" style="margin:0"><div><label class="f" for="pVal">That lets them</label><select id="pVal"></select></div><div><label class="f" for="pAlt">Unlike</label><select id="pAlt"></select></div></div><div class="detail" id="pOut" style="margin-top:12px;font-size:16px"></div></div>
+</section>
+
+<section id="compete">
+<div class="lead"><h2>Where Beamable fights</h2><p>Two fights at once: backend platforms (the infrastructure) and analytics or AI LiveOps tools (the insight layer). Your story has to say why one vendor for both is better.</p></div>
+<div class="card"><h3>Battle cards</h3><div class="pick" id="cpPick"></div><div class="detail" id="cp"></div><p class="note">Several published comparisons are written by competitors. Verify every claim before it reaches a sales deck.</p></div>
+<div class="grid g2">
+<div class="card"><h3>Openings to test</h3><ul>
+<li>Unity ended direct Multiplay server hosting in spring 2026. Studios reassessing their stack are a target list, though Beamable must be honest about what server hosting it does and does not offer.</li>
+<li>One platform for backend plus insight plus action. Most analytics vendors now ship an AI helper that sees only its own data.</li>
+<li>Skillz, RZR and Beamable under one parent: build, monetize, acquire. Only say it when the integration is real.</li></ul></div>
+<div class="card"><h3>Threats to plan for</h3><ul>
+<li>Microsoft's PlayFab Foundation Mode makes core services free for games shipped under an Xbox publishing agreement.</li>
+<li>No permanent free tier, while several rivals let developers start free.</li>
+<li><b>Name check:</b> another company, Emergent, launched an AI agent also called Wingman in April 2026. Raise it early and let legal judge.</li></ul></div>
+</div>
+</section>
+
+<section id="pipeline">
+<div class="lead"><h2>The arithmetic that shapes your plan</h2><p>A Developer plan is $1,500 a year. An Enterprise plan starts at $42,000. Self-serve brings developers in, but revenue targets will likely depend on Pro and Enterprise, so plan for both motions.</p></div>
+<div class="grid g2">
+<div class="card"><h3>Pipeline planner <span class="tag t-as">all inputs assumed</span></h3><div id="pipeSl"></div></div>
+<div class="card"><h3>What you would need in a year</h3><div class="stats" id="pipeStats"></div><div id="pipeBars" style="margin-top:12px"></div><p class="note">Studio and Pro values are list price times 12. Enterprise value is your slider. Change every rate once you see real CRM data.</p></div>
+</div>
+<div class="card"><h3>How a developer adopts a platform</h3><p class="sub">Pick a stage to see the metric and your play.</p><div class="pick" id="jPick"></div><div class="detail" id="journey"></div></div>
+<div class="card"><h3>Monthly budget planner <span class="tag t-as">assumption</span></h3><p class="sub">Set a total, then weight the channels. Shares are rebalanced to 100%.</p><div class="grid g2" style="margin:0"><div id="budSl"></div><div id="budBars"></div></div></div>
+</section>
+
+<section id="events">
+<div class="lead"><h2>GDC comes fast</h2><p>GDC 2027 runs 1 to 4 March in San Francisco. A January start would leave about eight weeks, so the first question is what has already been booked.</p></div>
+<div class="card"><h3>Countdown playbooks</h3><div class="pick" id="evPick"></div><div class="scroll"><table id="evTbl"></table></div></div>
+<div class="grid g2">
+<div class="card"><h3>Event break-even (IBEV) <span class="tag t-as">assumption</span></h3><p class="sub">Event cost divided by margin gives the sales it must generate.</p><div id="ibSl"></div></div>
+<div class="card"><h3>What this event has to do</h3><div class="stats" id="ibStats"></div><p class="note">Book meetings before the show. A booth without a meeting calendar is a very expensive hello.</p></div>
+</div>
+</section>
+
+<section id="plan">
+<div class="lead"><h2>First 90 days</h2><p>Listen, fix the story, then build the engine. Ticks are saved in this browser when it allows.</p></div>
+<div class="grid g3" id="days"></div>
+<div class="card"><h3>Questions for week one</h3><ol>
+<li>What is Wingman today: shipping, beta or roadmap? Who is using it?</li>
+<li>Which customers are active, which pay, and which will talk in public?</li>
+<li>What revenue and pipeline numbers has leadership already promised?</li>
+<li>What is the marketing budget, including GDC and gamescom?</li>
+<li>Where do Web3 and Beamable Network sit in the strategy now?</li>
+<li>How tightly should Beamable be tied to Skillz and RZR in public?</li></ol></div>
+<div class="card"><h3>Weekly scorecard to set up</h3><div class="scroll"><table id="kpi"></table></div></div>
+</section>
+
+<section id="enable">
+<div class="lead"><h2>Sales enablement: one story a seller can tell in two minutes</h2><p>Start with the video. Then read the five-page comic, which follows two developers from a hackable ten-coin reward to a finished live event. Each page sets up one sales conversation, and the talk track below the book turns it into questions. The characters, Maya and Devon, are fictional.</p></div>
+<div class="card"><h3>Beamable Sales Enablement: Pillars of Scale 2026 <span class="tag t-pub">video</span></h3><p class="sub">Video by Vincent Kovar. Nothing loads from YouTube's player until you press play.</p><button class="vid" id="vid" aria-label="Play the video: Beamable Sales Enablement, Pillars of Scale 2026"><img src="https://i.ytimg.com/vi/YKUMkAZgLMc/hqdefault.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="pl"></span></button><p class="note"><a href="https://youtu.be/YKUMkAZgLMc" target="_blank" rel="noopener">Watch on YouTube</a> if the player does not load.</p></div>
+<div class="card"><h3>How Beamable untangles live game servers <span class="tag t-pub">illustrated explainer</span></h3>
+<p class="sub">Turn pages with the buttons, the arrow keys, a swipe, or a click on a page. Zoom shows the small print at full size.</p>
+<div class="bk-bar"><button id="bkPrev" aria-label="Previous page">&larr; Back</button><span class="lbl" id="bkLbl" aria-live="polite"></span><button class="pri" id="bkNext" aria-label="Next page">Next &rarr;</button><button id="bkZoom">Zoom</button><span class="sp"></span><a class="btn" href="https://github.com/VincentKovar/beamable/blob/main/How_Beamable_Untangles_Live_Game_Servers-compressed.pdf" target="_blank" rel="noopener">Open the PDF</a></div>
+<div class="bk-wrap" id="bkWrap"><div class="bk" id="bk" role="group" aria-label="Comic book"></div></div>
+<details style="margin-top:12px"><summary>Read the story as text</summary><ol id="bkText"></ol></details>
+</div>
+<div class="card"><h3>Talk track, page by page</h3><p class="sub">The comic does the explaining. The seller's job is the question after each page.</p><div class="scroll"><table id="talk"></table></div></div>
+<div class="grid g2">
+<div class="card"><h3>Who each character is</h3><div class="cast"><div><b>Maya, lead Unity developer</b><br>The technical champion. She cares about cheating, debugging and staying in one editor.</div><div><b>Devon, LiveOps and content designer</b><br>The daily user. He cares about shipping an event without filing a ticket.</div></div><p class="note">Both have to say yes. Match the page to the person in the room.</p></div>
+<div class="card"><h3>Where to use it</h3><ul><li>As the link in a first follow-up email after a trial signup.</li><li>On a loop at the GDC booth, one page at a time.</li><li>As the opening two minutes of a discovery call.</li><li>In onboarding for new sellers, before they read the docs.</li></ul></div>
+</div>
+<div class="card"><h3>Check before you quote it <span class="tag t-as">assumption</span></h3><ul><li>The story is Unity-first. Confirm current engine support before showing it to a studio on another engine.</li><li>"Zero DevOps," "hot updates without an app reload" and "all or nothing" packages are the comic's wording. Match each to current docs before it goes into a deck or an ad.</li><li>Page 2 describes how backend-as-a-service tools work in general and names one scripting language. Do not name a competitor unless the prospect does first.</li><li>The pages carry a small Gemini Notebook mark from the tool that drew them.</li></ul></div>
+</section>
+
+<section id="sources">
+<div class="card"><h3>Sources</h3><p class="sub">The tags: <span class="tag t-pub">public</span> a published page, <span class="tag t-job">job post</span> the published job description, <span class="tag t-as">assumption</span> a placeholder to replace.</p><ul id="src"></ul></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const num=v=>Math.round(v).toLocaleString('en-US');
+const mem={};
+const save=(k,v)=>{mem[k]=v;try{localStorage.setItem('beam_'+k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{if(k in mem)return mem[k];try{const x=localStorage.getItem('beam_'+k);if(x)return JSON.parse(x)}catch(e){}return d};
+const table=(el,head,rows)=>{$(el).innerHTML=(head?'<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')};
+const list=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+function picker(el,names,show){const box=$(el);box.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');const go=i=>{[...box.children].forEach((b,j)=>b.classList.toggle('on',i===j));show(i)};box.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};go(0)}
+function sliders(el,defs,on){const v={};$(el).innerHTML=defs.map(d=>`<div class="sl"><label for="${d[0]}">${d[1]}</label><output id="${d[0]}O"></output><input type="range" id="${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${d[5]}"></div>`).join('');const run=()=>{defs.forEach(d=>{v[d[0]]=+$('#'+d[0]).value;$('#'+d[0]+'O').textContent=(d[6]||num)(v[d[0]])});on(v)};$(el).oninput=run;run()}
+const bars=(rows,fmt=num)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="bar" title="${r[0]}: ${fmt(r[1])}"><span>${r[0]}</span><span><i style="width:${r[1]/m*100}%"></i></span><em>${fmt(r[1])}</em></div>`).join('')};
+const stats=a=>a.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+const pc=v=>v+'%';
+
+/* tabs */
+const TABS=[['start','Start here'],['product','Product'],['position','Positioning'],['compete','Competitors'],['pipeline','Pipeline'],['events','Events'],['plan','30/60/90'],['enable','Sales Enablement'],['sources','Sources']];
+$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+function tab(id){if(id==='enable')setTimeout(()=>bkInit(),0);TABS.forEach(t=>{$('#'+t[0]).classList.toggle('on',t[0]===id);$(`[data-t="${t[0]}"]`).classList.toggle('on',t[0]===id)})}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+
+/* start */
+const days=d=>Math.max(0,Math.ceil((new Date(d+'T00:00:00')-new Date())/864e5));
+$('#count').innerHTML=stats([[days('2027-03-01'),'days to GDC, 1 to 4 March'],[days('2027-08-23'),'days to gamescom, 23 to 29 August'],[days('2027-03-30'),'days to 30 March, shown as FIRY\'s next earnings call']]);
+const OWN=[
+['GTM and positioning','Decide who Beamable is for, what it replaces and why now.','Run 10 to 15 calls with customers, lost deals and trial users before writing a tagline.','A one-page positioning and ideal customer profile that sales and product sign.'],
+['Demand and pipeline','Fill the sales funnel and prove marketing helped.','Agree the definition of a qualified lead with the CRO in week one.','A CRM that shows source, stage and revenue for every opportunity.'],
+['Events','Own GDC and gamescom from plan to follow-up.','Find out what is booked and what it costs.','A meeting target, a booked calendar and a follow-up sequence ready before the doors open.'],
+['Content and sales enablement','Decks, one-pagers, case studies, web copy and demos.','Audit what exists and mark what is out of date.','One current deck, one demo script, three case studies.'],
+['Build the function','Tools, process, measurement and reporting.','List every tool and login already in use.','A weekly scorecard and a hiring case built on evidence.']];
+picker('#ownPick',OWN.map(o=>o[0]),i=>{const o=OWN[i];$('#own').innerHTML=`<p><b>In plain terms:</b> ${o[1]}</p><p><b>First move:</b> ${o[2]}</p><p><b>Done looks like:</b> ${o[3]}</p>`});
+table('#hist',null,[['2010','Jon Radoff founds game studio Disruptor Beam'],['2020','Its internal tech becomes Beamable'],['Feb 2026','Skillz announces it bought certain Beamable assets'],['May 2026','Skillz posts a Beamable CEO search'],['Jun 2026','Skillz renames itself FIRY. A Beamable CRO search is posted'],['Sep 2026','Travis Anderson announced as Beamable CRO'],['Nov 2026','Head of Product, Senior Director of Sales and Head of Marketing posted']]);
+table('#people',['Person','What to know'],[
+['<b>Travis Anderson</b><br>CRO, your direct partner','Joined September 2026 from Xsolla, where he led business development for ads and monetization. Earlier: Prodege, Tapjoy, Unity and his own Web3 rewards company.'],
+['<b>Andrew Paradise</b><br>FIRY founder and CEO','Also founded Skillz. Speaks of one customer, the game developer, served by three businesses.'],
+['<b>Jon Radoff</b><br>Beamable co-founder','His own site says Chief Product Officer leading AI products. A later Head of Product post calls that job the sole product leader. <b>Confirm his role before mentioning him.</b>'],
+['<b>Trapper Markelz, Ali El Rhermoul</b><br>COO and CTO at the acquisition','Announced as staying in February 2026. Current status not verified.']]);
+
+/* product */
+const FEAT=[
+['Backend services','Logins, saved progress, matchmaking, leaderboards. The plumbing every online game needs.','Tech director, lead engineer','Months you do not spend building it yourself.'],
+['Economy and commerce','Virtual currency, inventory, stores and offers.','Monetization lead, producer','Change what is sold without shipping a new build, within limits to confirm with product.'],
+['LiveOps Portal','A web control room where non-programmers run events, update content and support players.','LiveOps manager, community, support','The producer stops waiting on an engineer.'],
+['SDKs','Ready-made kits that plug Beamable into the Unity and Unreal game engines. Web SDK too.','Developers','Works where you already work. Check Unreal maturity: a rival\'s comparison calls it preview.'],
+['Microservices (C#)','Small custom server programs a studio writes and Beamable runs.','Engineers','Custom rules without running servers.'],
+['Analytics','Records what players do, so the team can query it.','Product, data, LiveOps','Public docs show data access that needs setup help. Ask what has improved.'],
+['Private Cloud','A dedicated copy for one large customer, with a source code license.','Publisher CTO, procurement','Control and an exit path for big buyers.'],
+['Wingman','Described only in job posts: an agentic product to understand, optimize and act on live game performance. "Agentic" means AI that can take steps, not just report.','LiveOps and studio leads','From dashboard to decision to action. Do not claim specifics until you see it work.']];
+picker('#featPick',FEAT.map(f=>f[0]),i=>{const f=FEAT[i];$('#feat').innerHTML=`<p>${f[1]}</p><p><b>Who cares:</b> ${f[2]}</p><p><b>Message angle:</b> ${f[3]}</p>`});
+$('#gloss').innerHTML=[['Backend','Everything that runs on a server, not on the player\'s device.'],['Serverless','The studio does not manage servers. The vendor does.'],['SDK','Software development kit: a plug-in toolbox.'],['API call','One request from the game to the platform. A main billing meter.'],['MAU','Monthly active users.'],['LiveOps','Running a game after launch: events, offers, updates.'],['Meta-game','Progression and social systems around the core play.'],['DevRel','Developer relations: helping developers succeed, in public.'],['ICP','Ideal customer profile: the studio most likely to buy and stay.'],['MQL and SQL lead','A lead marketing thinks is promising, then one sales accepts. (Also the database language, SQL.)'],['ARR','Annual recurring revenue.']].map(g=>`<details><summary>${g[0]}</summary>${g[1]}</details>`).join('');
+const TIERS=[['Developer',125,1000,12.5,3],['Studio',595,30000,59.5,10],['Pro',1895,200000,189.5,25],['Enterprise',3500,Infinity,350,75]];
+table('#tiers',['Tier','Monthly','MAU up to','API calls','Services'],TIERS.map(t=>[t[0],money(t[1])+(t[0]==='Enterprise'?'+':''),isFinite(t[2])?num(t[2]):'Unlimited',t[3]+'M'+(t[0]==='Enterprise'?'+':''),t[4]]));
+sliders('#priceSl',[['mau','Monthly active users',500,400000,500,20000],['calls','API calls per month (millions)',1,600,1,40],['ms','Custom microservices',0,75,1,5]],v=>{
+ const fit=TIERS.filter(t=>v.mau<=t[2]).map(t=>({t,c:t[1]+Math.ceil(Math.max(0,v.calls-t[3])/10)*(t[0]==='Enterprise'?10*10:100)+Math.max(0,v.ms-t[4])*20})).sort((a,b)=>a.c-b.c)[0];
+ $('#priceOut').innerHTML=`<b>${fit.t[0]}: ${fit.t[0]==='Enterprise'?'from ':''}about ${money(fit.c)} a month</b> (${money(fit.c*12)} a year)`});
+
+/* positioning */
+table('#gaps',['What you see','Why it matters','Your fix'],[
+['Home page leads with "Easy Mode" and speed','Says indie toolkit, while the business is selling a platform with AI analytics','New message hierarchy, tested with target buyers'],
+['No Wingman on home or pricing page','The AI product in every job post has no visible front door','Launch page, demo video, waitlist or trial path'],
+['Web3 offers and Beamable Network still listed','May confuse or put off mainstream studios','Decide: core, side door or retired'],
+['About page lists the earlier CEO title and fundraising','Looks as if the acquisition never happened','Update the company story'],
+['Trial card read "1000,000" free API calls and also "No API caps"','Developers notice sloppy limits','Copy and pricing accuracy pass'],
+['No written case studies on the home page','Buyers cannot check the claims','Three dated studio stories']]);
+const PER=[
+['Tech director','Mid-size live game studio','"Will this break at launch, and can we leave?"','Architecture, load evidence, source license, data export','Docs, engineering talks, code samples'],
+['LiveOps lead','Running a live title','"I need events and offers out without an engineer."','Portal demo, time saved, Wingman recommendations','Peer case studies, summits, LinkedIn'],
+['Indie founder','Small team, first online game','"What does it cost when we succeed?"','Clear pricing, quick start, trial','Engine communities, Discord, tutorials'],
+['Publisher executive','Several titles','"Can one platform raise revenue across the portfolio?"','Cross-title view, security, commercial terms','Account-based outreach, GDC and gamescom meetings']];
+picker('#perPick',PER.map(p=>p[0]),i=>{const p=PER[i];$('#per').innerHTML=`<p><b>${p[1]}.</b> They ask: ${p[2]}</p><p><b>Proof they need:</b> ${p[3]}</p><p><b>Reach them through:</b> ${p[4]}</p>`});
+const POS={pWho:['mid-size studios running live games','lean teams shipping their first online game','publishers with several live titles'],pPain:['stitching point tools together','slow LiveOps that waits on engineers','data that shows problems but not what to do'],pCat:['AI LiveOps and backend platform','live game operating system','game backend built for operators'],pVal:['see what players are doing and act on it the same day','launch without building server infrastructure','run events and offers without a new build'],pAlt:['a stack of separate vendors','building it in house','analytics that stop at the dashboard']};
+const posRun=()=>{$('#pOut').textContent=`For ${$('#pWho').value} who struggle with ${$('#pPain').value}, Beamable is the ${$('#pCat').value} that lets them ${$('#pVal').value}, unlike ${$('#pAlt').value}.`};
+Object.keys(POS).forEach(k=>{$('#'+k).innerHTML=POS[k].map(o=>`<option>${o}</option>`).join('');$('#'+k).onchange=posRun});posRun();
+
+/* competitors */
+const CP=[
+['PlayFab','Microsoft\'s game backend, broad and mature.','Usage based. Paid from about $99 a month. Core services free for Xbox-published titles.','Engine-native workflow and hands-on support.','Price and the Microsoft name.'],
+['AccelByte','Backend for larger cross-platform games, strong on console.','Free up to 30 daily peak concurrent users, then tiers.','Simplicity and LiveOps usability.','Console support and published uptime terms.'],
+['Heroic Labs (Nakama, Satori)','Open-source backend plus a paid LiveOps and analytics product.','Self-host free. Satori listed around $600 a month.','Managed, all in one, less to run.','Open source and no lock-in.'],
+['Metaplay','Backend and LiveOps for Unity mobile games.','From about €195 a month, then per daily user.','Unity plus Unreal, flat tiers.','Deep customization and full-source dashboard.'],
+['Unity Gaming Services','Separate metered services inside Unity.','Free allowances, then pay per use.','One platform, works beyond Unity.','Already in the engine.'],
+['GameAnalytics and similar','Analytics first, now adding AI assistants.','Free tier plus paid plans.','Insight tied to the systems that can act.','Free, familiar, quick to add.'],
+['Kinoa','Agentic LiveOps for mobile games and apps, with human approval.','Not verified.','Backend and agent from one vendor.','Closest match to the Wingman pitch, with published customer results.']];
+picker('#cpPick',CP.map(c=>c[0]),i=>{const c=CP[i];$('#cp').innerHTML=`<p><b>What it is:</b> ${c[1]}</p><p><b>Price:</b> ${c[2]}</p><p><b>Our angle (to prove):</b> ${c[3]}</p><p><b>Why they might win:</b> ${c[4]}</p>`});
+
+/* pipeline */
+sliders('#pipeSl',[['goal','New annual revenue goal',100000,5000000,50000,1000000,money],['ent','Share from Enterprise',0,100,5,50,pc],['pro','Share from Pro',0,100,5,30,pc],['acv','Average Enterprise deal per year',42000,200000,2000,60000,money],['win','Win rate on opportunities',5,60,1,25,pc],['l2o','Qualified leads that become opportunities',5,60,1,20,pc],['mkt','Share marketing must source',10,100,5,50,pc]],v=>{
+ const e=v.ent/100,p=Math.min(v.pro/100,1-e),s=1-e-p;
+ const d=[v.goal*e/v.acv,v.goal*p/22740,v.goal*s/7140],deals=d.reduce((a,b)=>a+Math.ceil(b),0);
+ const opps=deals/(v.win/100),mql=opps/(v.l2o/100),mine=mql*v.mkt/100;
+ $('#pipeStats').innerHTML=stats([[num(deals),'closed deals'],[num(opps),'opportunities'],[num(mine),'qualified leads from marketing'],[num(mine/12),'per month']]);
+ $('#pipeBars').innerHTML='<b style="font-size:13px">Deals by tier</b>'+bars([['Enterprise',Math.ceil(d[0])],['Pro',Math.ceil(d[1])],['Studio (the rest)',Math.ceil(d[2])]])});
+const J=[['Discover','Qualified visits, branded search','Useful technical content and honest comparisons'],['Read docs','Docs to signup rate','Treat docs as marketing. Fix the first ten minutes'],['Start trial','Trials by source','One clear path per engine'],['First success','Time to first working call','Sample game, quickstart video, fast Discord answers'],['Prototype','Weekly active projects','Office hours and check-ins inside the 90 days'],['Launch and pay','Trial to paid, revenue by tier','Launch support and pricing clarity before the trial ends'],['Expand and tell','Upgrades, referrals, case studies','Co-marketing with shipped games']];
+picker('#jPick',J.map(j=>j[0]),i=>{$('#journey').innerHTML=`<p><b>Watch:</b> ${J[i][1]}</p><p><b>Play:</b> ${J[i][2]}</p>`});
+const CH=[['total','Total monthly budget',5000,150000,1000,30000,money],['c1','Content, docs and DevRel',0,100,5,30,pc],['c2','Events (spread monthly)',0,100,5,30,pc],['c3','Account-based outreach',0,100,5,15,pc],['c4','Paid search and social',0,100,5,10,pc],['c5','Community and creators',0,100,5,10,pc],['c6','Partnerships and tools',0,100,5,5,pc]];
+sliders('#budSl',CH,v=>{const k=CH.slice(1),t=k.reduce((a,c)=>a+v[c[0]],0)||1;$('#budBars').innerHTML=bars(k.map(c=>[c[1],v.total*v[c[0]]/t]),money)+`<p class="note">${money(v.total*12)} a year.</p>`});
+
+/* events */
+const EV=[
+['GDC 2027',[['Now to 31 Dec','Confirm booth, passes, speaking and budget'],['By 15 Jan','Target list of 50 studios, meeting goal agreed with CRO'],['By 1 Feb','Demo script, one-pager and lead capture tested'],['By 15 Feb','Outreach and meeting booking in full swing'],['1 to 4 Mar','Daily stand-up, notes into CRM the same day'],['By 8 Mar','Every contact followed up, first pipeline report']]],
+['gamescom 2027',[['April','Decide presence level. Meetings only or a stand'],['May','Book space and travel, list European targets'],['July','Meetings booked, localized materials'],['23 to 29 Aug','Developer days are 23 and 24 August'],['September','Follow up and compare cost with GDC']]],
+['Relaunch moment',[['Weeks 1 to 3','Customer calls and message testing'],['Weeks 4 to 6','New site story, pricing check, sales deck'],['Weeks 6 to 8','Case studies and Wingman demo'],['At GDC if ready','Announce only what works today'],['After','30-day read on signups, meetings and sentiment']]]];
+picker('#evPick',EV.map(e=>e[0]),i=>table('#evTbl',['When','What'],EV[i][1]));
+sliders('#ibSl',[['cost','Total event cost',10000,300000,5000,75000,money],['gm','Gross margin',30,95,5,70,pc],['deal','Average first-year deal',7000,100000,1000,23000,money],['wr','Meeting to closed deal',2,40,1,10,pc]],v=>{const need=v.cost/(v.gm/100),d=Math.ceil(need/v.deal),m=Math.ceil(d/(v.wr/100));$('#ibStats').innerHTML=stats([[money(need),'sales to break even'],[d,'deals'],[m,'meetings to book']])});
+
+/* plan */
+const PLAN=[
+['Days 1 to 30: listen',['Meet CRO, product, engineering, FIRY leads','Build a sample project yourself and log every snag','10 to 15 customer and lost-deal calls','Audit site, docs, decks and analytics','Lock the GDC plan']],
+['Days 31 to 60: fix the story',['Positioning and ICP signed off','Site messaging and sales deck updated','CRM stages and lead definitions live','Two case studies drafted','First weekly scorecard sent']],
+['Days 61 to 90: run the engine',['One content series shipping on a schedule','Account-based play for the top 50 studios','Trial onboarding emails live','Event follow-up measured against IBEV','Hiring and budget case for next two quarters']]];
+const done=load('plan',{});
+$('#days').innerHTML=PLAN.map((p,i)=>`<div class="card"><h3>${p[0]}</h3>${p[1].map((t,j)=>`<label class="check ${done[i+'-'+j]?'done':''}"><input type="checkbox" data-k="${i}-${j}" ${done[i+'-'+j]?'checked':''}><span>${t}</span></label>`).join('')}</div>`).join('');
+$('#days').onchange=e=>{const c=e.target;done[c.dataset.k]=c.checked;save('plan',done);c.closest('label').classList.toggle('done',c.checked)};
+table('#kpi',['Metric','Question it answers'],[['Marketing-sourced pipeline ($)','Are we creating revenue chances?'],['Qualified leads to opportunities','Does sales agree they are good?'],['Trials started, by source','Is the top of the funnel growing?'],['Time to first working call','Is the product easy to try?'],['Trial to paid','Do developers find value in 90 days?'],['CAC and payback by channel','Which spend deserves more?'],['Docs and branded search traffic','Is awareness rising?']]);
+
+$('#src').innerHTML=[
+['Skillz announces the Beamable acquisition','https://investors.skillz.com/news/news-details/2026/Skillz-Acquires-Beamables-Technology-to-Accelerate-Platform-Innovation--Expand-Developer-Capabilities/default.aspx'],
+['FIRY: Travis Anderson joins as CRO','https://firy.com/leaders-across-our-businesses-travis-anderson-joins-beamable-as-cro/'],
+['FIRY Q3 2026 earnings release (SEC)','https://www.sec.gov/Archives/edgar/data/1801661/000180166126000128/q326firyex991-earningsrele.htm'],
+['FIRY Q2 2026 call','https://www.investing.com/news/transcripts/earnings-call-transcript-firy-misses-q2-2026-profit-view-as-revenue-rises-93CH-4861032'],
+['FIRY investor slides summary (StockTitan)','https://www.stocktitan.net/sec-filings/SKLZ/8-k-skillz-inc-reports-material-event-e263699e117f.html'],
+['Beamable home','https://beamable.com/'],['Beamable pricing','https://beamable.com/pricing'],['Beamable about','https://beamable.com/about'],
+['Pudgy Party case','https://beamable.com/blog/beamable-powers-pudgy-partys-global-launch'],['Halfbrick announcement','https://beamable.com/blog/halfbrick-launches-monster-dash-on-beamable'],
+['Jon Radoff, about','https://metavert.io/about'],['Head of Product posting','https://freehire.me/jobs/head-of-product-beamable-firy-qv7tyl27'],['Beamable CEO posting','https://www.themuse.com/jobs/skillz/ceo-beamable/'],['CRO posting','https://www.ziprecruiter.com/c/Skillz/Job/Chief-Revenue-Officer,-Beamable/-in-Remote,US?jid=ff3ad07216b5b077'],
+['Backend comparison (by AccelByte, a competitor)','https://accelbyte.io/blog/best-game-backend-providers-in-2026-a-fair-comparison'],['Metaplay vs Beamable (by a competitor)','https://www.metaplay.io/comparisons/metaplay-vs-beamable'],
+['Analytics tools comparison','https://gamestats.ai/blog/best-game-analytics-tools'],['Vendor AI assistants','https://getbruin.com/blog/best-analytics-tools-mobile-gaming-2026/'],['Kinoa','https://kinoa.ai/'],['Emergent\'s Wingman','https://www.businesswire.com/news/home/20260415413794/en/Meet-Wingman-Emergents-Autonomous-Agent-That-Puts-a-Personal-Assistant-in-the-Hands-of-Everyone'],
+['gamescom 2027 (trade.gov)','https://www.trade.gov/german-events-gamescom'],['GDC 2027 dates','https://www.talkesport.com/wiki/gdc/2027/']].map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
+tab('start');
+/* sales enablement */
+const BK=[
+['Page 1. A phone game shows a daily reward of 10 coins, then a hacked copy that shows 999,999. Maya, a Unity developer, says rules must run on a server players cannot edit. Devon, a LiveOps designer, asks why one coin reward takes weeks. Maya says traditional servers force web languages, extra editors and manual cloud work.','A standalone game runs entirely on the phone, so its code is easy to hack. Rules must run on a server players cannot edit (server-authoritative code). But putting even a ten-coin reward on a traditional server takes weeks.'],
+['Page 2. Devon asks about backend-as-a-service tools. Maya shows a box of stock parts spilling onto a desk with four problems tagged: an extra scripting language, no local server simulation, no shared breakpoints and detached version control. Devon\'s weekend event is stuck again. Maya says the server has to live inside Unity itself.','Backend-as-a-service gives pre-built leaderboards and stores, but they still run outside the game engine. That means a second language, no local debugging and version control that sits apart from the game. The weekend event breaks whenever the two drift.'],
+['Page 3. Maya types one line in Unity that unlocks identity, inventories, leaderboards and events. A phone tap flows into C# server code and on to cloud storage. Devon asks if she is going from phone tap to server code in one editor. Maya clicks Publish and cloud containers appear.','One line in Unity unlocks the built-in live services. C# microservices are server code written in Unity\'s own language and run in cloud containers. Clicking Publish spins up and scales them automatically, with no DevOps setup.'],
+['Page 4. Devon builds and validates the Weekend Gems event in a web portal without filing a ticket. A box labeled Code, Content and Data rolls through Dev, Staging and Production. Phones around the world show the event live. Maya and Devon look at one shared portal.','The LiveOps Portal is a shared web control room for content, data and logs. Everything versions and deploys together as one package, so players never get half-updated content. Hot updates push new items and events to phones without an app reload.'],
+['Page 5. A verified +10 coins and a Weekend Gems leaderboard on one phone; a tamper attempt rejected by a C# microservice check on the other. A before and after split: tangled infrastructure on the left, the Unity editor with a serverless backend, a live services SDK and a LiveOps portal on the right. Devon says next week\'s tournament is already scheduled. Maya is back to building game features.','Verified rewards flow while tamper attempts bounce off the server. With C# microservices and LiveOps inside Unity, studios drop the infrastructure plumbing and get back to game features.']];
+table('#talk',['Page','What the page proves','Say this','Ask this'],[
+['1. The hackable coin','Client-only code is easy to cheat, and the server fix is slow.','"A ten-coin reward should not take weeks."','"How long does a LiveOps idea take to become a live, server-checked event today?"'],
+['2. Stock parts','Pre-built services still leave you in a second language with no local debugging.','"The real cost is the second toolchain."','"Where does your server logic live, and can you step through it from the editor?"'],
+['3. One line, one editor','Server code in C#, inside Unity, published with one click.','"Same language, same editor, same version control."','"Who on your team owns cloud setup, and what else could they be doing?"'],
+['4. The portal','Designers ship events without a ticket, and code and content release together.','"Your designer builds the weekend event. Engineering reviews it."','"How many engineering tickets does one weekend event take today?"'],
+['5. Before and after','Verified rewards, and a team back on game features.','"The goal is fewer weeks spent on plumbing."','"If we ran a trial on one live event, what would you need to see by the end?"']]);
+$('#bkText').innerHTML=BK.map(b=>`<li><b>Alt text:</b> ${b[0]}<br><b>Plain summary:</b> ${b[1]}</li>`).join('');
+let bkS=0,bkMode='',bkT=0;const bkEl=$('#bk');
+const bkN=()=>bkMode==='spread'?3:5;
+function bkBuild(){
+ const wrap=$('#bkWrap'),avail=Math.max(wrap.clientWidth-24,280),spread=avail>=720;
+ const Hmax=Math.min(innerHeight*0.8,820),R=1512/2688;
+ const W=Math.floor(Math.min(spread?avail/2:avail,Hmax*R)),H=Math.floor(W/R);
+ const old=bkMode,oldS=bkS;bkMode=spread?'spread':'single';
+ if(old&&old!==bkMode){bkS=bkMode==='single'?(oldS===3?5:Math.min(oldS*2-(oldS>0?1:0),5)):Math.ceil(oldS/2)}
+ bkEl.style.width=(spread?2*W:W)+'px';bkEl.style.height=H+'px';
+ const img=i=>`<div class="fc FACE"><img src="comic/page-${i}.jpg" alt="${BK[i-1][0].replace(/"/g,'&quot;')}" decoding="async"></div>`;
+ const endC='<div class="fc end FACE"><h4>That is the story</h4><p>Next, use the talk track below the book.</p><button data-act="restart">Read it again</button></div>';
+ const F=h=>h.replace('FACE','front'),B=h=>h.replace('FACE','rv');
+ let leaves;
+ if(spread)leaves=[[img(1),img(2)],[img(3),img(4)],[img(5),endC]].map(p=>F(p[0])+B(p[1]));
+ else leaves=[1,2,3,4,5].map(i=>F(img(i)));
+ bkEl.innerHTML='<div class="bk-st" id="bkSt">'+(spread?'':'<div class="fc end front" style="left:0;width:'+W+'px;height:'+H+'px;z-index:0"><h4>That is the story</h4><p>Next, use the talk track below the book.</p><button data-act="restart">Read it again</button></div>')+leaves.map((h,i)=>`<div class="lf" data-i="${i}" style="left:${spread?W:0}px;width:${W}px;height:${H}px">${h}</div>`).join('')+'</div>';
+ bkEl.dataset.w=W;
+ bkEl.classList.toggle('nomo',matchMedia('(prefers-reduced-motion: reduce)').matches);
+ bkPaint(false);
+}
+function bkPaint(anim){
+ const W=+bkEl.dataset.w,N=bkN(),st=$('#bkSt'),lf=[...bkEl.querySelectorAll('.lf')];
+ lf.forEach((l,i)=>{const fl=i<bkS;l.classList.toggle('fl',fl);l.style.zIndex=fl?i+1:N-i;l.setAttribute('aria-hidden',String(!(bkMode==='single'?i===bkS:true)))});
+ if(bkMode==='spread')st.style.transform=bkS===0?`translateX(${-W/2}px)`:bkS===N?`translateX(${W/2}px)`:'translateX(0)';
+ const lb=bkMode==='spread'?['Page 1','Pages 2 and 3','Pages 4 and 5','The end'][bkS]:(bkS<5?`Page ${bkS+1} of 5`:'The end');
+ $('#bkLbl').textContent=lb;$('#bkPrev').disabled=bkS===0;$('#bkNext').disabled=bkS===N;
+}
+function bkGo(d){
+ const n=bkS+d;if(n<0||n>bkN())return;
+ const lf=[...bkEl.querySelectorAll('.lf')],m=lf[d>0?bkS:n];
+ if(m)m.style.zIndex=100;bkS=n;bkPaint(true);
+ clearTimeout(bkT);bkT=setTimeout(()=>bkPaint(false),850);
+}
+function bkZoom(){
+ const N=bkN();let ids;
+ if(bkMode==='spread')ids=bkS===0?[1]:bkS===1?[2,3]:bkS===2?[4,5]:[1,2,3,4,5];else ids=bkS<5?[bkS+1]:[1,2,3,4,5];
+ const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','Zoomed comic pages');
+ o.innerHTML='<span>Click or press Esc to close</span>'+ids.map(i=>`<img src="comic/page-${i}.jpg" alt="${BK[i-1][0].replace(/"/g,'&quot;')}">`).join('');
+ const close=()=>{o.remove();removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};
+ o.onclick=close;addEventListener('keydown',k);document.body.appendChild(o);
+}
+$('#bkPrev').onclick=()=>bkGo(-1);$('#bkNext').onclick=()=>bkGo(1);$('#bkZoom').onclick=bkZoom;
+bkEl.onclick=e=>{
+ if(e.target.closest('[data-act="restart"]')){bkS=0;bkPaint(false);return}
+ const x=e.clientX-bkEl.getBoundingClientRect().left,W=+bkEl.dataset.w;
+ if(bkMode==='spread'){if(x>W)bkGo(1);else bkGo(-1)}else{if(x>W*0.35)bkGo(1);else bkGo(-1)}
+};
+let bkX=null;bkEl.addEventListener('touchstart',e=>{bkX=e.touches[0].clientX},{passive:true});
+bkEl.addEventListener('touchend',e=>{if(bkX===null)return;const dx=e.changedTouches[0].clientX-bkX;bkX=null;if(Math.abs(dx)>40){bkGo(dx<0?1:-1);e.preventDefault()}});
+addEventListener('keydown',e=>{if(!$('#enable').classList.contains('on')||document.querySelector('.lb'))return;if(e.key==='ArrowRight')bkGo(1);else if(e.key==='ArrowLeft')bkGo(-1)});
+let bkR;addEventListener('resize',()=>{if(!$('#enable').classList.contains('on'))return;clearTimeout(bkR);bkR=setTimeout(bkBuild,150)});
+function bkInit(){if(!bkMode||bkEl.dataset.w===undefined)bkBuild();else bkBuild()}
+
+$('#vid').onclick=()=>{const b=$('#vid'),f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/YKUMkAZgLMc?autoplay=1&rel=0';f.title='Beamable Sales Enablement: Pillars of Scale 2026';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.parentNode.style.cssText='';f.style.cssText='display:block;width:100%;max-width:760px;aspect-ratio:16/9;border:0;border-radius:12px'};
+</script></body></html>
